@@ -1,85 +1,88 @@
 # Magic Pizza 🍕✨
 
-生地・形・トッピングを選んでオリジナルの魔法のピザを作る、**子ども向けのアプリケーション**です。  
-Claude（生成AI）を活用した**AIコーディング（AI駆動開発）の可能性と開発プロセスの検証**を目的として、プロンプトによる指示のみで制作しました。
+[日本語版 README はこちら (Japanese)](./README.ja.md)
 
-## 📌 開発の背景・目的
+An **interactive web game for children** where players choose pizza dough, shapes, and toppings to bake their own magical pizza.  
+This project was built entirely through prompt-driven instructions using **Claude (Generative AI)** to explore and validate the workflow and potential of **AI-Driven Development (AI Coding)**.
 
-「AIへの指示（プロンプト）だけで、UI構築・機能実装までどこまで一つのアプリケーションを形にできるか」を試すために制作しました。
+## 📌 Background & Purpose
 
-- **AIとの対話によるプロダクト開発の検証:** コードを直接手書きするのではなく、要件の言語化・UI構成・演出のアイデアをClaudeに伝え、生成された実装を動かしながら改善を重ねるワークフローを実践しました。
-- **ターゲットに寄り添うUXの実現:** 子どもが直感的に楽しめる世界観やテンポ感を言語化し、AIに的確に伝えるディレクション力の向上をテーマにしています。
+The primary goal of this project was to test how far a complete full-stack web application—from UI design to backend implementation—can be built solely through structured AI prompts.
 
-## 🎮 ゲームの流れ・主な機能
+- **Validating AI-Driven Development Workflows:** Instead of writing code manually, I focused on clearly defining requirements, UI structures, and interactive features in prompts for Claude, iterating on the generated code through hands-on testing and feedback.
+- **Designing Kid-Friendly UX:** I aimed to improve my product direction skills by translating playful, intuitive user experiences for children into clear, actionable specifications for the AI.
 
-1. **材料のカスタマイズ**
-   - ピザの「生地」「形」「トッピング」を自由に選択して組み合わせることができます。
-2. **魔法のクッキング演出（ステージ進行）**
-   - 調理がスタートすると、妖精やドラゴン、ユニコーンたちが登場し、段階的にメッセージとアニメーションでピザを仕上げてくれます。
-     - 🥣 生地をこねこね中…
-     - 🧚 妖精がキラキラをふりかけているよ…
-     - 🐉 ドラゴンが炎であぶっているよ…
-     - 🦄 ユニコーンがさいごの魔法をかけているよ…
-3. **ランダム結果発表**
-   - 完成したオリジナルピザの名前と楽しいメッセージがランダムで生成・表示されます。
-4. **ピザの保存・公開機能**
-   - 作ったピザのデータを保存したり、他の人に見せられる形で公開したりすることができます。
+## 🎮 Gameplay & Key Features
 
-## 🛠 使用技術・ツール
+1. **Ingredient Customization**
+   - Players can freely mix and match different types of pizza dough, shapes, and toppings.
+2. **Magical Cooking Stages (Interactive Animations)**
+   - Once baking starts, fairies, dragons, and unicorns appear step-by-step with playful messages and animations to finish the pizza:
+     - 🥣 _Kneading the dough..._ (`生地をこねこね中…`)
+     - 🧚 _A fairy is sprinkling magic sparkles..._ (`妖精がキラキラをふりかけているよ…`)
+     - 🐉 _A dragon is roasting it with fire..._ (`ドラゴンが炎であぶっているよ…`)
+     - 🦄 _A unicorn is casting the final magic spell..._ (`ユニコーンがさいごの魔法をかけているよ…`)
+3. **Randomized Results**
+   - Generates a unique, randomized pizza name and fun message upon completion.
+4. **Save & Publish Creations**
+   - Players can save their custom-made pizzas to the database and publish them for others to view.
 
-- **AI・開発環境:** Claude (Anthropic) / Visual Studio Code / Docker / Git・GitHub
-- **フロントエンド:** React / JavaScript / HTML / CSS
-- **バックエンド:** Laravel / PHP
+## 🛠 Tech Stack & Tools
 
-## 💡 工夫した点・学び
+- **AI & Development Environment:** Claude (Anthropic) / Visual Studio Code / Docker (Laravel Sail) / Git & GitHub
+- **Frontend:** React / Vite / JavaScript (ES6+) / HTML5 / CSS3
+- **Backend:** Laravel / PHP 8.5
+- **Database:** MySQL 8.4
 
-- **段階的なプロンプト設計:** 最初からすべてを一度に作らせるのではなく、「基本画面の作成 → キャラクター演出の追加 → 保存・公開機能の実装」とステップを分けて指示を出すことで、意図通りの挙動に近づけました。
-- **子ども向け表現の言語化:** 「ワクワクする演出」「ひらがな中心の優しいメッセージ」など、ターゲットに合わせたトーン＆マナーを具体的にプロンプトへ落とし込みました。
-- **動作確認とフィードバック:** 実際に操作して違和感があった箇所（演出のテンポや画面の見やすさなど）を言語化し、AIへ修正指示を出すサイクルを回して完成度を高めました。
+## 💡 Key Takeaways & Approach
 
-## 🚀 ローカルでの起動方法（Docker / Laravel Sail）
+- **Iterative Prompt Engineering:** Rather than generating everything at once, I broke the development down into clear milestones (Base UI → Character Stage Animations → Backend API & Save/Publish Features) to maintain control over behavior and quality.
+- **Translating Tone & UX into Prompts:** Specified child-friendly language (gentle, hiragana-focused Japanese text) and engaging visual pacing to match the target audience.
+- **Testing & Refinement Loop:** Continuously tested the running application to identify UX friction (such as animation timing and layout clarity) and refined the output through targeted follow-up prompts.
 
-### 1. リポジトリのクローン
+## 🚀 Getting Started (Local Setup with Docker / Laravel Sail)
+
+### 1. Clone the Repository
 
 ```bash
 git clone git@github.com:O-Yukine/Magic_Pizza.git
 cd Magic_Pizza
 ```
 
-### 2. バックエンドの起動（Docker / Laravel Sail）
+### 2. Start the Backend (Docker / Laravel Sail)
 
 ```bash
 cd backend
 
-# 環境変数ファイルの準備
+# Set up environment variables
 cp .env.example .env
 
-# Composerパッケージのインストール（初回のみ）
+# Install Composer dependencies (first time only)
 docker run --rm \
-    -u "$(id -u):$(id -g)" \
-    -v "$(pwd):/var/www/html" \
+    -u "(id -u):(id -g)" \
+    -v "\$(pwd):/var/www/html" \
     -w /var/www/html \
     laravelsail/php85-composer:latest \
     composer install --ignore-platform-reqs
 
-# Dockerコンテナの起動
+# Start Docker containers
 ./vendor/bin/sail up -d
 
-# アプリケーションキーの生成・マイグレーション実行
+# Generate application key and run database migrations
 ./vendor/bin/sail artisan key:generate
 ./vendor/bin/sail artisan migrate
 ```
 
-### 3. フロントエンドの起動（React + Vite）
+### 3. Start the Frontend (React + Vite)
 
-別のターミナルを開き、`frontend` ディレクトリで起動します。
+Open a new terminal window and run the following inside the `frontend` directory:
 
 ```bash
 cd frontend
 
-# パッケージのインストール
+# Install npm packages
 npm install
 
-# 開発サーバーの起動
+# Start the development server
 npm run dev
 ```
