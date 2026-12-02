@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --color-magic-primary: #7f77dd;
+  --color-magic-primary-dark: #534ab7;
+}
+
+body {
+  margin: 0;
+}
